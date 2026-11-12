@@ -1,1 +1,128 @@
-[]
+[
+  {
+    "id": "HOS-001",
+    "topic": "hours_of_service",
+    "question": "How many hours can a property-carrying driver drive in a day?",
+    "answer": "A property-carrying driver may drive a total of 11 hours, and only after first taking 10 consecutive hours off duty. Those 11 hours must fall inside the 14-hour period that starts when the driver comes on duty.",
+    "source": "49 CFR 395.3(a)(1) and (a)(3)(i)"
+  },
+  {
+    "id": "HOS-002",
+    "topic": "hours_of_service",
+    "question": "What is the 14-hour rule?",
+    "answer": "A property-carrying driver may not drive after a period of 14 consecutive hours has passed since coming on duty following 10 consecutive hours off duty. The 14-hour period runs continuously once the driver comes on duty, so breaks taken during the day do not extend it.",
+    "source": "49 CFR 395.3(a)(2)"
+  },
+  {
+    "id": "HOS-003",
+    "topic": "hours_of_service",
+    "question": "When does a driver have to take a 30-minute break?",
+    "answer": "Driving is not permitted once more than 8 hours of driving time have passed without an interruption of at least 30 consecutive minutes. The interruption can be off-duty time, sleeper berth time, on-duty not driving time, or a combination of these. Drivers who qualify for a short-haul exception do not need to take this break.",
+    "source": "49 CFR 395.3(a)(3)(ii)"
+  },
+  {
+    "id": "HOS-004",
+    "topic": "hours_of_service",
+    "question": "What are the 60-hour and 70-hour weekly limits?",
+    "answer": "A driver may not drive after being on duty 60 hours in any 7 consecutive days if the motor carrier does not operate commercial motor vehicles every day of the week. If the carrier operates every day of the week, the limit is 70 hours on duty in any 8 consecutive days.",
+    "source": "49 CFR 395.3(b)"
+  },
+  {
+    "id": "HOS-005",
+    "topic": "hours_of_service",
+    "question": "How does the 34-hour restart work?",
+    "answer": "A driver can end a 7-day or 8-day period, and so reset the 60-hour or 70-hour on-duty count, by taking an off-duty period of 34 or more consecutive hours.",
+    "source": "49 CFR 395.3(c)"
+  },
+  {
+    "id": "HOS-006",
+    "topic": "hours_of_service",
+    "question": "Can a driver split the required 10 hours of rest using the sleeper berth?",
+    "answer": "Yes. A driver of a property-carrying vehicle with a sleeper berth may take the equivalent of 10 consecutive hours off duty in two rest periods. One period must be at least 7 consecutive hours in the sleeper berth, neither period may be shorter than 2 consecutive hours, and the two periods together must total at least 10 hours.",
+    "source": "49 CFR 395.1(g)(1)(ii)"
+  },
+  {
+    "id": "HOS-007",
+    "topic": "hours_of_service",
+    "question": "What is the short-haul exception?",
+    "answer": "A driver does not have to keep a record of duty status if the driver operates within a 150 air-mile radius of the normal work reporting location, returns there and is released from work within 14 consecutive hours, and (for property-carrying vehicles) has at least 10 consecutive hours off duty between shifts. The motor carrier must instead keep time records for 6 months showing when the driver reported for duty, the total hours on duty, and when the driver was released each day.",
+    "source": "49 CFR 395.1(e)(1)"
+  },
+  {
+    "id": "ELD-001",
+    "topic": "eld",
+    "question": "Who has to use an electronic logging device (ELD)?",
+    "answer": "A motor carrier must install an ELD and require its drivers to use it to record duty status. Paper logs are allowed instead when the driver needs a record of duty status on no more than 8 days in any 30-day period, in certain driveaway-towaway operations, or when the vehicle was manufactured before model year 2000.",
+    "source": "49 CFR 395.8(a)(1)"
+  },
+  {
+    "id": "ELD-002",
+    "topic": "eld",
+    "question": "What should a driver do if the ELD malfunctions?",
+    "answer": "The driver must note the malfunction and give the motor carrier written notice within 24 hours. The driver must reconstruct the record of duty status for the current 24-hour period and the previous 7 consecutive days on paper graph-grid logs, unless those records are already available, and keep logging on paper until the ELD is fixed. The motor carrier must correct the malfunction within 8 days.",
+    "source": "49 CFR 395.34(a) and (d)(1)"
+  },
+  {
+    "id": "ELD-003",
+    "topic": "eld",
+    "question": "What ELD documents must be kept in the truck?",
+    "answer": "The driver must have an ELD information packet on board. It contains an instruction sheet on how to transfer hours-of-service records to a safety official, an instruction sheet on malfunction reporting and recordkeeping, and enough blank paper graph-grid logs to record duty status for at least 8 days.",
+    "source": "49 CFR 395.22(h)"
+  },
+  {
+    "id": "CDL-001",
+    "topic": "licensing",
+    "question": "What are the CDL classes A, B and C?",
+    "answer": "Group A covers combination vehicles with a gross combination weight rating of 26,001 pounds or more when the towed vehicle is rated over 10,000 pounds. Group B covers a single vehicle rated 26,001 pounds or more, including one towing a vehicle rated 10,000 pounds or less. Group C covers smaller vehicles designed to carry 16 or more passengers including the driver, or used to transport hazardous materials.",
+    "source": "49 CFR 383.91(a)"
+  },
+  {
+    "id": "CDL-002",
+    "topic": "licensing",
+    "question": "How long is a DOT medical certificate valid?",
+    "answer": "A driver must be medically examined and certified at least every 24 months. Some drivers must be re-examined every 12 months, including drivers with insulin-treated diabetes and drivers certified under the alternative vision standard.",
+    "source": "49 CFR 391.45"
+  },
+  {
+    "id": "CDL-003",
+    "topic": "licensing",
+    "question": "How old do you have to be to drive a commercial truck across state lines?",
+    "answer": "Under the federal driver qualification rules, a person must be at least 21 years old to drive a commercial motor vehicle in interstate commerce.",
+    "source": "49 CFR 391.11(b)(1)"
+  },
+  {
+    "id": "DA-001",
+    "topic": "drug_alcohol",
+    "question": "What is the alcohol limit for commercial drivers?",
+    "answer": "A driver may not report for duty or stay on duty performing safety-sensitive functions with an alcohol concentration of 0.04 or greater. An employer who knows a driver is at 0.04 or greater must not let that driver perform safety-sensitive functions.",
+    "source": "49 CFR 382.201"
+  },
+  {
+    "id": "DA-002",
+    "topic": "drug_alcohol",
+    "question": "When are commercial drivers tested for drugs and alcohol?",
+    "answer": "Drivers are tested for controlled substances before employment, with a verified negative result required before they first perform safety-sensitive functions. They are also subject to random testing, testing after certain accidents, and testing when a trained supervisor has reasonable suspicion based on specific observations of the driver's appearance, behavior, speech or body odors.",
+    "source": "49 CFR 382.301, 382.303, 382.305 and 382.307"
+  },
+  {
+    "id": "DA-003",
+    "topic": "drug_alcohol",
+    "question": "What is a Drug and Alcohol Clearinghouse query and when is it required?",
+    "answer": "An employer must run a full pre-employment query of the Clearinghouse, with the driver's specific consent, before letting a driver perform safety-sensitive functions. The employer must also query the Clearinghouse at least once per year for every current driver; a limited query is enough for the annual check. If a limited query shows that information exists about the driver, a full query must follow within 24 hours.",
+    "source": "49 CFR 382.701(a) and (b)"
+  },
+  {
+    "id": "INS-001",
+    "topic": "inspection",
+    "question": "What must a driver check before driving the truck?",
+    "answer": "Before driving, the driver must be satisfied that the vehicle is in safe operating condition. If the last driver vehicle inspection report listed defects, the driver must review it and sign it to acknowledge that the required repairs have been certified.",
+    "source": "49 CFR 396.13"
+  },
+  {
+    "id": "INS-002",
+    "topic": "inspection",
+    "question": "When does a driver have to fill out a driver vehicle inspection report (DVIR)?",
+    "answer": "At the end of each day's work, the driver must prepare a written report for each vehicle operated if any defect or deficiency was found or reported that would affect safe operation or cause a mechanical breakdown. No report is required when no defect is found. The motor carrier must repair safety-related defects before the vehicle is driven again and keep the report for three months.",
+    "source": "49 CFR 396.11(a)"
+  }
+]
