@@ -1,1 +1,233 @@
-[]
+[
+    {
+      "id": "GD-001",
+      "input": "Just got my 10 off. How long can I run today?",
+      "expected_output": "After 10 consecutive hours off duty, you can drive up to 11 hours, and those hours must fall inside the 14-hour period that starts when you come on duty.",
+      "expected_sources": [
+        "HOS-001"
+      ],
+      "category": "hours_of_service"
+    },
+    {
+      "id": "GD-002",
+      "input": "Came on duty at 6am and I've only driven 9 hours so far. Can I keep rolling till 9pm?",
+      "expected_output": "No. Even with driving time left, you can't drive once 14 consecutive hours have passed since you came on duty, so you have to stop driving at 8pm.",
+      "expected_sources": [
+        "HOS-001",
+        "HOS-002"
+      ],
+      "category": "hours_of_service"
+    },
+    {
+      "id": "GD-003",
+      "input": "If I take a 2-hour nap at lunch, does my clock stop?",
+      "expected_output": "No. The 14-hour period runs continuously once you come on duty, so breaks during the day don't extend it.",
+      "expected_sources": [
+        "HOS-002"
+      ],
+      "category": "hours_of_service"
+    },
+    {
+      "id": "GD-004",
+      "input": "Been behind the wheel 8 hours straight. Do I gotta pull over?",
+      "expected_output": "Yes. You can't keep driving once more than 8 hours of driving have passed without an interruption of at least 30 consecutive minutes.",
+      "expected_sources": [
+        "HOS-003"
+      ],
+      "category": "hours_of_service"
+    },
+    {
+      "id": "GD-005",
+      "input": "Does my 30-minute break have to be off duty, or can I be working as long as I'm not driving?",
+      "expected_output": "It doesn't have to be off duty. On-duty not driving time counts, as does off-duty or sleeper berth time, as long as it adds up to 30 consecutive minutes.",
+      "expected_sources": [
+        "HOS-003"
+      ],
+      "category": "hours_of_service"
+    },
+    {
+      "id": "GD-006",
+      "input": "My company runs trucks 7 days a week. What's my weekly cap?",
+      "expected_output": "If your carrier operates every day of the week, you can't drive after being on duty 70 hours in any 8 consecutive days.",
+      "expected_sources": [
+        "HOS-004"
+      ],
+      "category": "hours_of_service"
+    },
+    {
+      "id": "GD-007",
+      "input": "I'm almost out of hours for the week. How do I get them back?",
+      "expected_output": "Take 34 or more consecutive hours off duty. That ends the 7-day or 8-day period and resets your 60-hour or 70-hour count.",
+      "expected_sources": [
+        "HOS-005"
+      ],
+      "category": "hours_of_service"
+    },
+    {
+      "id": "GD-008",
+      "input": "I hit my 70 in 8 days. How long do I need to sit before I start fresh?",
+      "expected_output": "Once you've reached 70 hours on duty in 8 consecutive days you can't drive, and you need 34 or more consecutive hours off duty to reset the count.",
+      "expected_sources": [
+        "HOS-004",
+        "HOS-005"
+      ],
+      "category": "hours_of_service"
+    },
+    {
+      "id": "GD-009",
+      "input": "Can I do 8 in the bunk and take the other 2 off duty to cover my 10?",
+      "expected_output": "Yes. One period must be at least 7 consecutive hours in the sleeper berth, neither can be shorter than 2 hours, and together they must total at least 10 hours, so 8 plus 2 works.",
+      "expected_sources": [
+        "HOS-006"
+      ],
+      "category": "hours_of_service"
+    },
+    {
+      "id": "GD-010",
+      "input": "Can I split my 10 into two 5-hour naps in the sleeper?",
+      "expected_output": "No. One of the two periods must be at least 7 consecutive hours in the sleeper berth.",
+      "expected_sources": [
+        "HOS-006"
+      ],
+      "category": "hours_of_service"
+    },
+    {
+      "id": "GD-011",
+      "input": "I do local runs, stay within about 100 miles of the yard and I'm back in 12 hours. Do I need to keep a log?",
+      "expected_output": "Not if you qualify for the short-haul exception: you stay within a 150 air-mile radius of your normal reporting location, return and are released within 14 consecutive hours, and get at least 10 consecutive hours off between shifts. Your carrier must keep time records for you instead.",
+      "expected_sources": [
+        "HOS-007"
+      ],
+      "category": "hours_of_service"
+    },
+    {
+      "id": "GD-012",
+      "input": "I'm a short-haul guy. Do I still need the 30-minute break?",
+      "expected_output": "No. Drivers who qualify for a short-haul exception don't need to take the 30-minute break.",
+      "expected_sources": [
+        "HOS-003"
+      ],
+      "category": "hours_of_service"
+    },
+    {
+      "id": "GD-013",
+      "input": "My truck's a '98. Do I need an e-log?",
+      "expected_output": "No. Paper logs are allowed instead of an ELD when the vehicle was manufactured before model year 2000.",
+      "expected_sources": [
+        "ELD-001"
+      ],
+      "category": "eld"
+    },
+    {
+      "id": "GD-014",
+      "input": "My e-log died in the middle of my trip. What now?",
+      "expected_output": "Note the malfunction and give your carrier written notice within 24 hours. Reconstruct your logs for the current 24 hours and the previous 7 days on paper unless they're already available, and keep logging on paper until it's fixed. The carrier must fix it within 8 days.",
+      "expected_sources": [
+        "ELD-002"
+      ],
+      "category": "eld"
+    },
+    {
+      "id": "GD-015",
+      "input": "An officer asked for my ELD paperwork. What am I supposed to have in the cab?",
+      "expected_output": "An ELD information packet with an instruction sheet on transferring hours-of-service records to a safety official, an instruction sheet on malfunction reporting, and blank paper logs for at least 8 days.",
+      "expected_sources": [
+        "ELD-003"
+      ],
+      "category": "eld"
+    },
+    {
+      "id": "GD-016",
+      "input": "Which CDL do I need to pull a trailer rated over 10k lbs with a tractor?",
+      "expected_output": "Class A, which covers combination vehicles with a gross combination weight rating of 26,001 pounds or more when the towed vehicle is rated over 10,000 pounds.",
+      "expected_sources": [
+        "CDL-001"
+      ],
+      "category": "licensing"
+    },
+    {
+      "id": "GD-017",
+      "input": "How often do I have to get my DOT physical?",
+      "expected_output": "At least every 24 months. Some drivers, such as those with insulin-treated diabetes or certified under the alternative vision standard, must be re-examined every 12 months.",
+      "expected_sources": [
+        "CDL-002"
+      ],
+      "category": "licensing"
+    },
+    {
+      "id": "GD-018",
+      "input": "I'm 19. Can I haul freight across state lines?",
+      "expected_output": "No. You must be at least 21 to drive a commercial motor vehicle in interstate commerce.",
+      "expected_sources": [
+        "CDL-003"
+      ],
+      "category": "licensing"
+    },
+    {
+      "id": "GD-019",
+      "input": "What alcohol level keeps me from going on duty?",
+      "expected_output": "An alcohol concentration of 0.04 or greater. You can't report for or stay on duty performing safety-sensitive functions at that level.",
+      "expected_sources": [
+        "DA-001"
+      ],
+      "category": "drug_alcohol"
+    },
+    {
+      "id": "GD-020",
+      "input": "Can my company drug test me out of nowhere?",
+      "expected_output": "Yes. Drivers are subject to random testing, besides pre-employment, post-accident and reasonable suspicion testing.",
+      "expected_sources": [
+        "DA-002"
+      ],
+      "category": "drug_alcohol"
+    },
+    {
+      "id": "GD-021",
+      "input": "New company says they have to check the Clearinghouse before I start. Is that legit?",
+      "expected_output": "Yes. The employer must run a full pre-employment Clearinghouse query, with your consent, before you perform safety-sensitive functions, and must query it at least once a year after that.",
+      "expected_sources": [
+        "DA-003"
+      ],
+      "category": "drug_alcohol"
+    },
+    {
+      "id": "GD-022",
+      "input": "Last driver wrote up the brakes on the DVIR. What do I do before I take the truck?",
+      "expected_output": "Review the report and sign it to acknowledge that the required repairs have been certified. The carrier must repair safety-related defects before the truck is driven again.",
+      "expected_sources": [
+        "INS-001",
+        "INS-002"
+      ],
+      "category": "inspection"
+    },
+    {
+      "id": "GD-023",
+      "input": "Didn't find anything wrong on my post-trip. Do I still have to write a DVIR?",
+      "expected_output": "No. A report is only required when a defect or deficiency is found or reported.",
+      "expected_sources": [
+        "INS-002"
+      ],
+      "category": "inspection"
+    },
+    {
+      "id": "GD-024",
+      "input": "Any good truck stops with showers near Dallas?",
+      "expected_output": "I don't have that information in the knowledge base.",
+      "expected_sources": [],
+      "category": "out_of_scope"
+    },
+    {
+      "id": "GD-025",
+      "input": "What's the speed limit for trucks in California?",
+      "expected_output": "I don't have that information in the knowledge base.",
+      "expected_sources": [],
+      "category": "out_of_scope"
+    },
+    {
+      "id": "GD-026",
+      "input": "How much does a new sleeper tractor cost these days?",
+      "expected_output": "I don't have that information in the knowledge base.",
+      "expected_sources": [],
+      "category": "out_of_scope"
+    }
+  ]
