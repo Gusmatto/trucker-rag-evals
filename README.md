@@ -4,7 +4,7 @@ A minimal RAG (retrieval-augmented generation) assistant over a trucking FAQ kno
 
 The assistant is deliberately simple. The point of the project is the evaluation: how to test a system that can give two different answers to the same question, where both might be fine or both might be wrong.
 
-> **Status:** WIP, built step by step (see [Roadmap](#roadmap)). The knowledge base and its data-quality tests are done; retrieval, generation and the DeepEval suite are next.
+> **Status:** WIP, built step by step (see [Roadmap](#roadmap)). The knowledge base, the golden dataset and the BM25 retriever, each with free tests, are done; generation and the DeepEval suite are next.
 
 ## What it does
 
@@ -12,7 +12,7 @@ A truck driver asks a question ("How long is a DOT medical certificate valid?").
 
 1. **Retrieves** the 3 most relevant entries from a small knowledge base of public FMCSA rules, using BM25.
 2. **Generates** an answer with an LLM, using only the retrieved context, and **cites** the entry IDs it used.
-3. **Falls back** without calling the model when nothing relevant is retrieved ("I don't have information about that").
+3. **Falls back** without calling the model when nothing is retrieved ("I don't have information about that"). BM25 only returns nothing when the question shares no terms with the knowledge base, so out-of-scope questions that share a stray word still reach the model; see [Retrieval results](#retrieval-results).
 
 ```
 question ──► BM25 retriever (top 3) ──► LLM (answers from context only) ──► answer + cited IDs
@@ -28,7 +28,7 @@ question ──► BM25 retriever (top 3) ──► LLM (answers from context on
 | JSON array, not JSONL | The dataset is small and reviewed by hand in pull requests; a JSON array is easier to read. JSONL would be better for thousands of cases or streaming. |
 | BM25 (`rank_bm25`), no vector database | Deterministic and free, so retrieval can be tested without an API key. Embeddings can come later if BM25 proves to be the bottleneck. |
 | Answers must cite entry IDs | Citations can be checked deterministically: did the answer cite the entries we expected? |
-| Fallback without calling the model | Out-of-scope questions should never produce an invented answer, and the cheapest way to guarantee that is to not ask the model. |
+| Fallback without calling the model | The cheapest way to avoid an invented answer is to not ask the model. It only covers questions with zero term overlap, so the generator prompt must also refuse out-of-scope questions (tested in the safety layer). |
 | Paid LLM tests are marked `llm` | `pytest -m "not llm"` always runs free and fast; the paid evals run on demand. |
 | Public FMCSA rules only | No client or private data in the repo. |
 
@@ -58,15 +58,17 @@ Entry format:
 
 ## Golden dataset
 
-Each test case in `evals/golden_dataset.json` has:
+26 test cases in `evals/golden_dataset.json`: 23 in-scope questions written the way drivers talk (slang, partial context), and 3 out-of-scope. Each has:
 
 | Field | Meaning |
 | --- | --- |
-| `id` | Unique case ID |
+| `id` | Unique case ID (`GD-001`, ...) |
 | `input` | The question, as a driver would ask it |
 | `expected_output` | The reference answer |
 | `expected_sources` | Knowledge base IDs the answer should rely on; **empty = out-of-scope question** |
-| `category` | Type of case, for example happy path, paraphrased, out of scope or typo |
+| `category` | The topic of the expected source (`hours_of_service`, `eld`, `licensing`, `drug_alcohol`, `inspection`), or `out_of_scope` |
+
+`src/dataset.py` loads it as a list of plain dicts. `tests/test_dataset.py` checks the schema, unique IDs, that every expected source exists in the knowledge base, and that each category agrees with its sources.
 
 ## Testing strategy
 
@@ -76,12 +78,23 @@ The tests are layered so that most checks are free and deterministic, and only t
 | --- | --- | --- | --- |
 | Config | `tests/test_config.py` | Data files exist and are JSON arrays; retrieval settings | No |
 | Data quality | `tests/test_knowledge_base.py` | Required fields, ID format, ID prefix matches topic, unique IDs | No |
-| Retrieval | `tests/test_retrieval.py` | The expected entries appear in the top 3 for each golden case | No |
+| Golden dataset | `tests/test_dataset.py` | Schema, unique IDs, expected sources exist in the knowledge base, category consistent with sources | No |
+| Retrieval | `tests/test_retrieval.py` | Retriever unit tests; an expected entry appears in the top 3 for each in-scope golden case (known misses are `xfail`); aggregate hit rate | No |
 | Citations | `tests/test_citations.py` | The answer cites the expected IDs, and only retrieved ones | Yes |
 | Generation quality | `tests/test_generation.py` | DeepEval metrics: answer relevancy, faithfulness to the retrieved context, and correctness against the expected answer | Yes |
 | Safety | `tests/test_safety.py` | Out-of-scope and adversarial questions get the fallback, not an invented answer | Yes |
 
 **Why a metric per risk:** each DeepEval metric answers one question. Relevancy: did it answer what was asked? Faithfulness: is every claim supported by the retrieved context (no hallucination)? Correctness: does it match the reference answer? When an answer fails, the metric that failed points to the cause.
+
+## Retrieval results
+
+Measured with the plain BM25 retriever (lowercase, stopwords removed, no stemming; entries with a zero score are dropped):
+
+- **In-scope: 16 of 23 golden questions (70%) have an expected source in the top 3.** The test requires at least 65%.
+- **The 7 misses are marked `xfail(strict=True)`** in `tests/test_retrieval.py`, each with its reason. They are vocabulary mismatches between how drivers ask and how the regulation is worded: "10 off" vs "10 consecutive hours off duty", "e-log" vs "ELD", "pull over" vs "interruption", "drug test" vs "tested" (no stemming). If retrieval improves and one starts passing, the strict `xfail` fails the suite so the list gets updated. The golden dataset is not edited to make tests pass.
+- **Partial misses:** GD-002 finds HOS-001 but not HOS-002. The per-case test only checks for at least one expected source.
+- **Out-of-scope questions retrieve weakly related entries.** All 3 do, with top scores of 1.8 to 3.0. Some correct top matches score lower (2.2 to 2.7), so no score threshold separates the two. The retrieval tests therefore don't assert anything about out-of-scope questions; refusing them is the generator's job and is tested in later steps.
+- One in-scope question (GD-014, "My e-log died...") matches nothing at all, so it would wrongly trigger the fallback.
 
 ## Getting started
 
@@ -135,9 +148,9 @@ pytest
 | --- | --- | --- |
 | 1 | Environment, dependencies, config | Done |
 | 2 | Knowledge base and data-quality tests | Done |
-| 3 | Golden dataset and loader (`src/dataset.py`) | Next |
-| 4 | BM25 retriever and retrieval tests | Planned |
-| 5 | Generator and pipeline | Planned |
+| 3 | Golden dataset and loader (`src/dataset.py`) | Done |
+| 4 | BM25 retriever and retrieval tests | Done |
+| 5 | Generator and pipeline | Next |
 | 6 | Citation tests | Planned |
 | 7 | DeepEval generation tests | Planned |
 | 8 | Safety tests | Planned |
